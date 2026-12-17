@@ -1,0 +1,276 @@
+---
+/**
+ * Pastry stickers slapped over the footer wordmark. Pure SVG + a tiny script:
+ * they slap down when the footer comes into view, can be dragged anywhere,
+ * double-click (or Escape) sends one home, and clicking the wordmark replays.
+ */
+const stickers = [
+  { kind: "cake", label: "Sticker de torta", x: 9, y: 22, size: 8.4, r: -12 },
+  { kind: "cookie", label: "Sticker de cookie", x: 27, y: 70, size: 7.2, r: 9 },
+  { kind: "burst", label: "Sticker ¡rico!", x: 44, y: 16, size: 8.8, r: -7 },
+  { kind: "cupcake", label: "Sticker de cupcake", x: 61, y: 66, size: 7.6, r: 11 },
+  { kind: "croissant", label: "Sticker de medialuna", x: 77, y: 20, size: 8.6, r: -16 },
+  { kind: "donut", label: "Sticker de dona", x: 92, y: 64, size: 7, r: 14 },
+];
+---
+
+<div class="Footer_Stickers" data-footer-stickers>
+  {
+    stickers.map((s, i) => (
+      <div
+        class="fs-st"
+        data-kind={s.kind}
+        data-x={s.x}
+        data-y={s.y}
+        style={`left:${s.x}%;top:${s.y}%;--size:${s.size}cqw;--r:${s.r}deg;--at:${(0.55 + (s.x / 100) * 1.1).toFixed(2)}s`}
+      >
+        <button
+          type="button"
+          class="fs-btn"
+          aria-label={`${s.label}. Arrastralo o movelo con las flechas; Escape lo devuelve.`}
+        >
+          <span class="fs-slap">
+            <span class="fs-lift">
+              <svg viewBox="-8 -8 136 136" aria-hidden="true" focusable="false">
+                {s.kind === "cake" && (
+                  <>
+                    <g class="fs-cut">
+                      <path d="M10 62L104 36V96Q104 102 98 102H16Q10 102 10 96Z" />
+                      <circle cx="58" cy="30" r="13" />
+                    </g>
+                    <path d="M10 62L104 36V96Q104 102 98 102H16Q10 102 10 96Z" fill="#f5eee5" />
+                    <path d="M10 62L104 36V50L10 76Z" fill="#f0b4c3" />
+                    <path d="M10 76L104 50V58L10 84Z" fill="#7a4b33" />
+                    <path d="M10 86H104V92H10Z" fill="#f0b4c3" />
+                    <path d="M10 62Q16 72 22 62T34 60T46 56T58 52T70 50T82 46T94 42T104 40" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" />
+                    <circle cx="58" cy="30" r="10" fill="#c8243f" />
+                    <path d="M58 20Q62 8 72 6" fill="none" stroke="#1c352c" stroke-width="3.5" stroke-linecap="round" />
+                    <circle cx="54" cy="27" r="3" fill="#fff" opacity=".8" />
+                  </>
+                )}
+                {s.kind === "cookie" && (
+                  <>
+                    <circle class="fs-cut" cx="60" cy="60" r="50" />
+                    <path d="M60 10A50 50 0 1 0 110 62Q98 66 94 56Q84 54 86 42Q74 38 76 26Q64 22 60 10Z" fill="#d79a5b" />
+                    <path d="M60 18A42 42 0 1 0 102 64" fill="none" stroke="#e9b77c" stroke-width="5" stroke-linecap="round" />
+                    <g fill="#4a2a1c">
+                      <ellipse cx="40" cy="44" rx="7" ry="5.5" transform="rotate(-20 40 44)" />
+                      <ellipse cx="62" cy="68" rx="6.5" ry="5" transform="rotate(25 62 68)" />
+                      <ellipse cx="36" cy="80" rx="6" ry="4.6" />
+                      <ellipse cx="80" cy="86" rx="6" ry="4.8" transform="rotate(-15 80 86)" />
+                      <ellipse cx="58" cy="94" rx="4.6" ry="3.6" />
+                      <ellipse cx="24" cy="60" rx="4.4" ry="3.6" />
+                    </g>
+                  </>
+                )}
+                {s.kind === "burst" && (
+                  <>
+                    <path class="fs-cut" d="M60 4L70 22L89 12L91 33L112 34L102 53L118 66L98 75L106 95L85 94L80 115L63 103L46 116L40 95L19 97L25 77L5 69L20 54L10 36L31 34L32 13L51 22Z" />
+                    <path d="M60 4L70 22L89 12L91 33L112 34L102 53L118 66L98 75L106 95L85 94L80 115L63 103L46 116L40 95L19 97L25 77L5 69L20 54L10 36L31 34L32 13L51 22Z" fill="#f0b4c3" />
+                    <path d="M60 16L68 30L83 23L84 39L100 41L92 55L104 65L89 72L94 87L78 86L74 102L62 92L49 102L44 86L28 88L33 72L18 66L30 55L23 41L39 39L40 23L54 30Z" fill="#f7cad5" />
+                    <text x="60" y="72" text-anchor="middle" class="fs-word">¡rico!</text>
+                  </>
+                )}
+                {s.kind === "cupcake" && (
+                  <>
+                    <g class="fs-cut">
+                      <path d="M24 64H96L86 110H34Z" />
+                      <path d="M20 66Q14 50 30 46Q28 28 48 28Q52 12 66 18Q82 20 80 34Q100 34 96 52Q106 60 98 66Z" />
+                      <circle cx="62" cy="12" r="10" />
+                    </g>
+                    <path d="M24 64H96L86 110H34Z" fill="#1c352c" />
+                    <path d="M40 66L44 108M56 66L57 108M70 66L69 108M84 66L80 108" stroke="#2f5547" stroke-width="5" />
+                    <path d="M20 66Q14 50 30 46Q28 28 48 28Q52 12 66 18Q82 20 80 34Q100 34 96 52Q106 60 98 66Z" fill="#f0b4c3" />
+                    <path d="M30 50Q46 44 58 52Q72 58 88 50M44 32Q56 30 66 36" fill="none" stroke="#fbe1e8" stroke-width="5" stroke-linecap="round" />
+                    <circle cx="62" cy="13" r="8" fill="#c8243f" />
+                    <circle cx="59" cy="10" r="2.4" fill="#fff" opacity=".8" />
+                    <g stroke-width="4" stroke-linecap="round">
+                      <path d="M36 58l5-3" stroke="#f5c542" />
+                      <path d="M76 42l4 4" stroke="#7fb7a1" />
+                      <path d="M54 40l-2 5" stroke="#fff" />
+                    </g>
+                  </>
+                )}
+                {s.kind === "croissant" && (
+                  <>
+                    <path class="fs-cut" d="M8 84Q4 56 22 46Q36 28 60 28Q84 28 98 46Q116 56 112 84Q104 92 92 84Q76 72 60 72Q44 72 28 84Q16 92 8 84Z" />
+                    <path d="M8 84Q4 56 22 46Q36 28 60 28Q84 28 98 46Q116 56 112 84Q104 92 92 84Q76 72 60 72Q44 72 28 84Q16 92 8 84Z" fill="#d48a3c" />
+                    <path d="M40 32Q46 52 44 74M60 28V72M80 32Q74 52 76 74M24 46Q32 60 28 82M96 46Q88 60 92 82" fill="none" stroke="#a9632a" stroke-width="4" stroke-linecap="round" />
+                    <path d="M44 38Q52 34 58 36M64 36Q70 34 76 38" fill="none" stroke="#f3c27f" stroke-width="4" stroke-linecap="round" />
+                  </>
+                )}
+                {s.kind === "donut" && (
+                  <>
+                    <circle class="fs-cut" cx="60" cy="60" r="50" />
+                    <circle cx="60" cy="60" r="50" fill="#d9a066" />
+                    <path d="M60 18Q80 16 92 30Q106 38 100 56Q106 70 94 80Q90 96 72 96Q60 104 48 96Q28 98 24 80Q12 70 20 56Q14 38 30 32Q40 16 60 18Z" fill="#f0b4c3" />
+                    <circle cx="60" cy="60" r="16" fill="#d9a066" />
+                    <circle cx="60" cy="60" r="11" fill="#1c352c" />
+                    <g stroke-width="4.5" stroke-linecap="round">
+                      <path d="M38 36l6 3M80 34l-4 5M90 62l2 6M70 86l6-2M40 82l-5 4M28 58l2-6" stroke="#fff" />
+                      <path d="M56 30l6 1M84 50l3 5M52 88l6 1M32 70l-2 5" stroke="#f5c542" />
+                      <path d="M68 40l5 3M44 50l-3 5M78 74l5-2" stroke="#7fb7a1" />
+                    </g>
+                  </>
+                )}
+              </svg>
+            </span>
+          </span>
+        </button>
+      </div>
+    ))
+  }
+</div>
+
+<style is:global>
+  .reference-site .Footer_Middle {
+    position: relative;
+  }
+  .Footer_Stickers {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .fs-st {
+    position: absolute;
+    width: max(var(--size), 52px);
+    translate: -50% -50%;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    pointer-events: auto;
+  }
+  .fs-btn {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: grab;
+    rotate: calc(var(--r) + var(--tilt, 0deg));
+    transition: rotate 0.5s cubic-bezier(0.2, 1.4, 0.3, 1);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .fs-btn:focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 4px;
+    border-radius: 50%;
+  }
+  .fs-st.is-drag {
+    z-index: 9;
+  }
+  .fs-st.is-drag .fs-btn {
+    cursor: grabbing;
+    transition: rotate 0.12s linear;
+  }
+  .fs-slap,
+  .fs-lift {
+    display: block;
+  }
+  .fs-lift {
+    filter: drop-shadow(0 1px 0.5px rgb(0 0 0 / 0.25))
+      drop-shadow(0 4px 6px rgb(0 0 0 / 0.18));
+    transition:
+      transform 0.35s cubic-bezier(0.2, 1.5, 0.3, 1),
+      filter 0.35s;
+  }
+  .fs-btn:hover .fs-lift,
+  .fs-btn:focus-visible .fs-lift {
+    transform: translateY(-4%) scale(1.06);
+    filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.2))
+      drop-shadow(0 14px 16px rgb(0 0 0 / 0.3));
+  }
+  .fs-st.is-drag .fs-lift {
+    transform: translateY(-7%) scale(1.12);
+    filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.16))
+      drop-shadow(0 22px 22px rgb(0 0 0 / 0.34));
+  }
+  .fs-st svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .fs-cut,
+  .fs-cut * {
+    fill: #fff;
+    stroke: #fff;
+    stroke-width: 12;
+    stroke-linejoin: round;
+  }
+  .fs-word {
+    font-family: "Brunette Serif", "Times New Roman", serif;
+    font-style: italic;
+    font-size: 31px;
+    fill: #1c352c;
+  }
+  @media (max-width: 768px) {
+    .fs-st:nth-child(2),
+    .fs-st:nth-child(5) {
+      display: none;
+    }
+    .fs-st {
+      width: max(calc(var(--size) * 1.6), 52px);
+    }
+  }
+
+  /* The storyboard: everything above is the finished state. */
+  @media (prefers-reduced-motion: no-preference) {
+    .reference-site footer {
+      transform-origin: 50% 100%;
+      scale: calc(0.94 + 0.06 * var(--fs-sp, 1));
+      border-radius: calc((1 - var(--fs-sp, 1)) * 64px)
+        calc((1 - var(--fs-sp, 1)) * 64px) 0 0;
+    }
+    .reference-site .Footer_Big_Logo_Text {
+      clip-path: inset(-40% -10% 0 -10%);
+    }
+    .reference-site .Footer_Big_Logo_Text > span {
+      display: inline-block;
+    }
+    footer:not(.fs-in) .Footer_Big_Logo_Text > span {
+      transform: translateY(105%);
+    }
+    footer.fs-in .Footer_Big_Logo_Text > span {
+      animation: fs-rise 0.9s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+      animation-delay: calc(0.15s + var(--i, 0) * 0.09s);
+    }
+    footer:not(.fs-in) .fs-slap {
+      opacity: 0;
+    }
+    footer.fs-in .fs-slap {
+      animation: fs-slap 0.62s var(--at) cubic-bezier(0.3, 1.5, 0.4, 1) both;
+    }
+  }
+  @keyframes fs-rise {
+    from {
+      transform: translateY(105%);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes fs-slap {
+    0% {
+      opacity: 0;
+      transform: scale(2.1) rotate(24deg) translateY(-30%);
+    }
+    55% {
+      opacity: 1;
+      transform: scale(0.9) rotate(-3deg);
+    }
+    78% {
+      transform: scale(1.05) rotate(1deg);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  import { initFooterStickers } from "../../scripts/footer-stickers";
+  initFooterStickers();
+</script>

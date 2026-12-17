@@ -5,6 +5,7 @@ import { Toaster } from "sileo";
 import CartDrawer from "../components/CartDrawer";
 import ReferenceCurtains from "../components/reference/ReferenceCurtains.astro";
 import ReferenceWordmark from "../components/reference/ReferenceWordmark.astro";
+import FooterStickers from "../components/reference/FooterStickers.astro";
 import type { Content } from "../lib/types";
 import { presentationMode } from "../lib/deployment";
 interface Props {
@@ -420,6 +421,7 @@ const links = [
                 ))}
               </span>
             </span>
+            {isBrunette && <FooterStickers />}
           </div>
           <div class="Footer_Bottom">
             <div class="Footer_Copy">

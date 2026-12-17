@@ -639,7 +639,10 @@ async function initReferenceMotion() {
     wordmark.style.fontSize = "100px";
     const range = document.createRange();
     range.selectNodeContents(wordmark);
-    const measured = range.getBoundingClientRect().width;
+    // Range rects include the footer's scroll-linked scale: undo it.
+    const scale =
+      wordmark.getBoundingClientRect().width / (wordmark.offsetWidth || 1) || 1;
+    const measured = range.getBoundingClientRect().width / scale;
     if (measured)
       wordmark.style.fontSize = `${(wordmark.parentElement.clientWidth / measured) * 100}px`;
     if (innerWidth > 768 && !motionPreference.matches) {

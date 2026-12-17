@@ -1219,6 +1219,31 @@ html:root {
   .reference-site .Footer_Bottom {
     padding-top: 0.8rem;
   }
+  .reference-site .Footer_Menu a {
+    white-space: nowrap;
+  }
+}
+/* Tablet / small laptop: four flex columns get too narrow, so the info
+   column spans two rows and the tagline block sits under the menus. */
+@media (min-width: 769px) and (max-width: 1180px) {
+  .reference-site .Footer_Top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 2rem;
+    row-gap: 1.25rem;
+  }
+  .reference-site .Footer_Infos {
+    grid-row: span 2;
+  }
+  .reference-site .Footer_Newsletter {
+    grid-column: 2 / -1;
+  }
+  .reference-site .Footer_Newsletter h3 {
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+  }
+  .reference-site .Footer_Newsletter p {
+    margin: 0.6rem 0;
+  }
 }
 @media (max-width: 768px) {
   .reference-site .developer-credit {
